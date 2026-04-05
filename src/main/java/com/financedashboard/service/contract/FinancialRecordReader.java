@@ -7,7 +7,7 @@ import org.springframework.data.domain.Pageable;
 
 /**
  * Read-only operations on financial records (ISP).
- * Clients that only need to display records — such as the Viewer role —
+ * Clients that only need to display records - such as the Viewer role -
  * depend on this narrow interface rather than the full read-write contract.
  */
 public interface FinancialRecordReader {

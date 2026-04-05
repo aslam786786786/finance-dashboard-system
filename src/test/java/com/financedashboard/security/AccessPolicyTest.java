@@ -11,7 +11,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Verifies that each role's AccessPolicy implementation returns
- * the expected permissions. These tests act as a regression safety net —
+ * test suite results.
+ * the expected permissions. These tests act as a regression safety net -
  * if someone accidentally changes a permission flag, the build fails.
  */
 class AccessPolicyTest {
@@ -52,10 +53,21 @@ class AccessPolicyTest {
     }
 
     @Test
-    @DisplayName("VIEWER cannot manage users")
     void viewer_cannotManageUsers() {
         AccessPolicy policy = factory.getPolicy(Role.VIEWER);
         assertFalse(policy.canManageUsers());
+    }
+
+    @Test
+    void viewer_cannotRestoreRecords() {
+        AccessPolicy policy = factory.getPolicy(Role.VIEWER);
+        assertFalse(policy.canRestoreRecords());
+    }
+
+    @Test
+    void viewer_cannotRestoreUsers() {
+        AccessPolicy policy = factory.getPolicy(Role.VIEWER);
+        assertFalse(policy.canRestoreUsers());
     }
 
     // Analyst Role tests
@@ -88,10 +100,21 @@ class AccessPolicyTest {
     }
 
     @Test
-    @DisplayName("ANALYST cannot manage users")
     void analyst_cannotManageUsers() {
         AccessPolicy policy = factory.getPolicy(Role.ANALYST);
         assertFalse(policy.canManageUsers());
+    }
+
+    @Test
+    void analyst_canRestoreRecords() {
+        AccessPolicy policy = factory.getPolicy(Role.ANALYST);
+        assertTrue(policy.canRestoreRecords());
+    }
+
+    @Test
+    void analyst_cannotRestoreUsers() {
+        AccessPolicy policy = factory.getPolicy(Role.ANALYST);
+        assertFalse(policy.canRestoreUsers());
     }
 
     // Admin Role tests
@@ -124,9 +147,20 @@ class AccessPolicyTest {
     }
 
     @Test
-    @DisplayName("ADMIN can manage users")
     void admin_canManageUsers() {
         AccessPolicy policy = factory.getPolicy(Role.ADMIN);
         assertTrue(policy.canManageUsers());
+    }
+
+    @Test
+    void admin_canRestoreRecords() {
+        AccessPolicy policy = factory.getPolicy(Role.ADMIN);
+        assertTrue(policy.canRestoreRecords());
+    }
+
+    @Test
+    void admin_canRestoreUsers() {
+        AccessPolicy policy = factory.getPolicy(Role.ADMIN);
+        assertTrue(policy.canRestoreUsers());
     }
 }

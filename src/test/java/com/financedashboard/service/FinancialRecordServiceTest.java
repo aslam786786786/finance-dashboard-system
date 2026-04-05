@@ -178,4 +178,16 @@ class FinancialRecordServiceTest {
         assertThrows(IllegalArgumentException.class,
                 () -> recordService.create(request, "admin"));
     }
+
+    @Test
+    void restore_resetsDeletedFlag() {
+        sampleRecord.setDeleted(true);
+        when(recordRepository.findById(1L)).thenReturn(Optional.of(sampleRecord));
+        when(recordRepository.save(any(FinancialRecord.class))).thenReturn(sampleRecord);
+
+        recordService.restore(1L);
+
+        assertFalse(sampleRecord.isDeleted());
+        verify(recordRepository).save(sampleRecord);
+    }
 }

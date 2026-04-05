@@ -27,4 +27,6 @@ public interface UserManagementService {
     UserResponse updateStatus(Long id, UserStatus status);
 
     void deleteUser(Long id);
+ 
+    UserResponse restoreUser(Long id);
 }

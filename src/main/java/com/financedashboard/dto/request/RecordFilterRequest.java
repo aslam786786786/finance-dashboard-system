@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 /**
  * Query parameters for filtering the financial records listing.
- * Every field is optional — null values are treated as "no filter".
+ * Every field is optional - null values are treated as "no filter".
  */
 public class RecordFilterRequest {
 

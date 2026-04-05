@@ -7,7 +7,7 @@ import java.time.LocalDate;
 
 /**
  * Payload for updating an existing financial record.
- * All fields are optional — only non-null values are applied.
+ * All fields are optional - only non-null values are applied.
  */
 public class UpdateRecordRequest {
 

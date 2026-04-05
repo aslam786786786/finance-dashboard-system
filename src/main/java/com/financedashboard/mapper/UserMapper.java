@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * Converts User entities to UserResponse DTOs.
- * Keeping mapping logic in a dedicated component adheres to SRP —
+ * Keeping mapping logic in a dedicated component adheres to SRP -
  * controllers and services are free from conversion boilerplate,
  * and any structural change to the response format is localised here.
  */

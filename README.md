@@ -3,11 +3,11 @@
 A Java Spring Boot backend for managing financial records with role-based access control (RBAC). It includes user management, record CRUD with advanced filtering, and a dedicated analytics engine for dashboard summaries.
 
 ## Stack
-- **Java 21** & **Spring Boot 3.2.5**
-- **Security**: JWT-based stateless authentication
-- **Database**: H2 (In-memory) with Spring Data JPA
-- **Docs**: Swagger UI / OpenAPI 3
-- **Testing**: JUnit 5 & Mockito
+- Java 21 & Spring Boot 3.2.5
+- Security: JWT-based stateless authentication
+- Database: H2 (In-memory) with Spring Data JPA
+- Documentation: Swagger UI / OpenAPI 3
+- Testing: JUnit 5 & Mockito
 
 ## Quick Start
 
@@ -62,9 +62,9 @@ Run the suite with: `mvn test`
 
 *Note: If you run tests in an IDE (like Eclipse/IntelliJ) using Java 21+, you may see a warning about "Dynamic Loading of Agents." This is a standard security warning in modern Java caused by Mockito/ByteBuddy and does not affect the correctness of the tests. It is silenced automatically when running via Maven.*
 
-The project includes **33 unit tests** covering:
-- Permission logic for all roles
-- Service-level business rules (duplicates, soft-deletes, etc.)
+The project includes **41 unit tests** covering:
+- Permission logic for all roles (now including restoration)
+- Service-level business rules (duplicates, soft-deletes, restoration, etc.)
 - Data aggregation and trend-merging logic
 
 ---
@@ -84,14 +84,35 @@ curl http://localhost:8080/api/dashboard/summary \
   -H "Authorization: Bearer <TOKEN_HERE>"
 ```
 
-### 2. Fetch Dashboard Summary
-```bash
-curl http://localhost:8080/api/dashboard/summary \
-  -H "Authorization: Bearer <TOKEN_HERE>"
-```
-
 ### 3. Filter Records
 ```bash
 curl "http://localhost:8080/api/records?category=Salary&type=INCOME&page=0&size=10" \
   -H "Authorization: Bearer <TOKEN_HERE>"
 ```
+
+### 4. Restore a Resource
+```bash
+# Restore a record (Admin or Analyst)
+curl -X PATCH http://localhost:8080/api/records/{id}/restore \
+  -H "Authorization: Bearer <TOKEN_HERE>"
+
+# Restore a user (Admin only)
+curl -X PATCH http://localhost:8080/api/users/{id}/restore \
+  -H "Authorization: Bearer <TOKEN_HERE>"
+```
+
+## Role-Based Access Reference
+
+| Feature | Admin | Analyst | Viewer |
+| :--- | :--- | :--- | :--- |
+| View Records/Dashboard | Yes | Yes | Yes |
+| Create/Edit Records | Yes | Yes | - |
+| Delete Records | Yes | - | - |
+| Restore Records | Yes | Yes | - |
+| Manage Users (Full) | Yes | - | - |
+| Restore Users | Yes | - | - |
+
+## Performance & Scalability
+- **Pagination**: All list endpoints support `page`, `size`, `sortBy`, and `sortDir`.
+- **Soft Delete**: Records are never permanently removed; they are flagged as `deleted` to preserve audit history and enable easy restoration.
+- **REST Best Practices**: Uses proper HTTP verbs (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`) and consistent response envelopes.

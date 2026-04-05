@@ -19,7 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Core service for financial record operations — handles both
+ * Core service for financial record operations - handles both
  * reading (list, filter, get by ID) and writing (create, update, delete).
  * Implements two separate interfaces so that consumers who only need
  * read access don't have to depend on write methods.
@@ -119,6 +119,14 @@ public class FinancialRecordServiceImpl implements FinancialRecordReader, Financ
         recordRepository.save(record);
     }
 
+    @Override
+    public void restore(Long id) {
+        FinancialRecord record = recordRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Financial record", "id", id));
+        record.setDeleted(false);
+        recordRepository.save(record);
+    }
+
     // ========================
     //  Internal helpers
     // ========================
@@ -145,7 +153,7 @@ public class FinancialRecordServiceImpl implements FinancialRecordReader, Financ
     }
 
     /**
-     * Strict parsing for create/update — throws if the value is invalid.
+     * Strict parsing for create/update - throws if the value is invalid.
      */
     private RecordType parseRecordTypeStrict(String typeStr) {
         try {

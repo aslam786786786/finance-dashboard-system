@@ -23,6 +23,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -35,7 +36,7 @@ import java.time.LocalDate;
 /**
  * CRUD endpoints for financial records with role-based access checks.
  * Read operations use FinancialRecordReader, write operations use
- * FinancialRecordWriter — this way the controller clearly separates
+ * FinancialRecordWriter - this way the controller clearly separates
  * what each type of user is allowed to do.
  */
 @RestController
@@ -133,6 +134,16 @@ public class FinancialRecordController {
         return ResponseEntity.ok(ApiResponse.success("Record deleted", null));
     }
 
+    @PatchMapping("/{id}/restore")
+    @Operation(summary = "Restore a previously soft-deleted financial record")
+    public ResponseEntity<ApiResponse<Void>> restoreRecord(
+            @PathVariable Long id, Authentication authentication) {
+
+        enforceRestoreAccess(authentication);
+        recordWriter.restore(id);
+        return ResponseEntity.ok(ApiResponse.success("Record restored", null));
+    }
+
 
     // Private shared methods for permissions
 
@@ -154,6 +165,13 @@ public class FinancialRecordController {
         AccessPolicy policy = resolvePolicy(authentication);
         if (!policy.canDeleteRecords()) {
             throw new AccessDeniedException(extractRole(authentication), "delete records");
+        }
+    }
+
+    private void enforceRestoreAccess(Authentication authentication) {
+        AccessPolicy policy = resolvePolicy(authentication);
+        if (!policy.canRestoreRecords()) {
+            throw new AccessDeniedException(extractRole(authentication), "restore records");
         }
     }
 

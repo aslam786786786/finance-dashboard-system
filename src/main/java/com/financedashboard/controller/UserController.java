@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 /**
- * User management endpoints — listing, updating, role assignment,
+ * User management endpoints - listing, updating, role assignment,
  * status changes, and deletion. Most operations are restricted to admins.
  */
 @RestController
@@ -121,6 +121,16 @@ public class UserController {
         return ResponseEntity.ok(ApiResponse.success("User deleted", null));
     }
 
+    @PatchMapping("/{id}/restore")
+    @Operation(summary = "Restore a previously soft-deleted user account")
+    public ResponseEntity<ApiResponse<UserResponse>> restoreUser(
+            @PathVariable Long id, Authentication authentication) {
+
+        enforceRestoreAccess(authentication);
+        UserResponse restored = userService.restoreUser(id);
+        return ResponseEntity.ok(ApiResponse.success("User restored", restored));
+    }
+
 
     // Helper method to resolve access for the current user
 
@@ -128,6 +138,13 @@ public class UserController {
         AccessPolicy policy = resolvePolicy(authentication);
         if (!policy.canManageUsers()) {
             throw new AccessDeniedException(extractRole(authentication), "manage users");
+        }
+    }
+
+    private void enforceRestoreAccess(Authentication authentication) {
+        AccessPolicy policy = resolvePolicy(authentication);
+        if (!policy.canRestoreUsers()) {
+            throw new AccessDeniedException(extractRole(authentication), "restore users");
         }
     }
 

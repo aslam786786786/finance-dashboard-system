@@ -31,4 +31,14 @@ public class AnalystAccessPolicy implements AccessPolicy {
     public boolean canManageUsers() {
         return false;
     }
+
+    @Override
+    public boolean canRestoreRecords() {
+        return true;
+    }
+
+    @Override
+    public boolean canRestoreUsers() {
+        return false;
+    }
 }

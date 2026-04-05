@@ -2,7 +2,7 @@ package com.financedashboard.service.security;
 
 /**
  * Policy for the VIEWER role.
- * Viewers have the most restricted access — they can only read
+ * Viewers have the most restricted access - they can only read
  * financial records and view the dashboard. No mutations allowed.
  */
 public class ViewerAccessPolicy implements AccessPolicy {
@@ -29,6 +29,16 @@ public class ViewerAccessPolicy implements AccessPolicy {
 
     @Override
     public boolean canManageUsers() {
+        return false;
+    }
+
+    @Override
+    public boolean canRestoreRecords() {
+        return false;
+    }
+
+    @Override
+    public boolean canRestoreUsers() {
         return false;
     }
 }

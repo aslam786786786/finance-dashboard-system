@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * Manages user accounts — retrieval, profile updates, role changes,
+ * Manages user accounts - retrieval, profile updates, role changes,
  * status toggling, and soft-deletion.
  */
 @Service
@@ -109,6 +109,15 @@ public class UserManagementServiceImpl implements UserManagementService {
         User user = findActiveUserOrThrow(id);
         user.setDeleted(true);
         userRepository.save(user);
+    }
+
+    @Override
+    public UserResponse restoreUser(Long id) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User", "id", id));
+        user.setDeleted(false);
+        User saved = userRepository.save(user);
+        return userMapper.toResponse(saved);
     }
 
 

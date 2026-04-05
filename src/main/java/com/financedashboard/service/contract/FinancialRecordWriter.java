@@ -6,7 +6,7 @@ import com.financedashboard.dto.response.FinancialRecordResponse;
 
 /**
  * Write operations on financial records (ISP).
- * Only clients with mutation privileges — Admin and Analyst roles —
+ * Only clients with mutation privileges - Admin and Analyst roles -
  * depend on this interface. Viewers never reference it.
  */
 public interface FinancialRecordWriter {
@@ -16,4 +16,6 @@ public interface FinancialRecordWriter {
     FinancialRecordResponse update(Long id, UpdateRecordRequest request);
 
     void delete(Long id);
+ 
+    void restore(Long id);
 }

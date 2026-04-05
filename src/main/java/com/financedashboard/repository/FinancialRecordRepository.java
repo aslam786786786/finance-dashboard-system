@@ -25,7 +25,7 @@ public interface FinancialRecordRepository extends JpaRepository<FinancialRecord
 
     /**
      * Filtered, paginated search across non-deleted records.
-     * Every filter parameter is optional — null values are treated as wildcards.
+     * Every filter parameter is optional - null values are treated as wildcards.
      */
     @Query("SELECT r FROM FinancialRecord r WHERE r.deleted = false " +
            "AND (:type IS NULL OR r.type = :type) " +

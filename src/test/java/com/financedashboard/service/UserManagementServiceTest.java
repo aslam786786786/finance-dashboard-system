@@ -138,4 +138,17 @@ class UserManagementServiceTest {
         assertTrue(sampleUser.isDeleted());
         verify(userRepository).save(sampleUser);
     }
+
+    @Test
+    void restoreUser_resetsDeletedFlag() {
+        sampleUser.setDeleted(true);
+        when(userRepository.findById(1L)).thenReturn(Optional.of(sampleUser));
+        when(userRepository.save(any(User.class))).thenReturn(sampleUser);
+        when(userMapper.toResponse(any(User.class))).thenReturn(sampleResponse);
+
+        userService.restoreUser(1L);
+
+        assertFalse(sampleUser.isDeleted());
+        verify(userRepository).save(sampleUser);
+    }
 }

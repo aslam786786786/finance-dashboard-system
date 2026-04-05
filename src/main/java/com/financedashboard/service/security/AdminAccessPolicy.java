@@ -30,4 +30,14 @@ public class AdminAccessPolicy implements AccessPolicy {
     public boolean canManageUsers() {
         return true;
     }
+
+    @Override
+    public boolean canRestoreRecords() {
+        return true;
+    }
+
+    @Override
+    public boolean canRestoreUsers() {
+        return true;
+    }
 }

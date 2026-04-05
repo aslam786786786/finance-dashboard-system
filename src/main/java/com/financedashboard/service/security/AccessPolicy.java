@@ -18,7 +18,13 @@ public interface AccessPolicy {
 
     /** Whether this role can access dashboard analytics endpoints. */
     boolean canAccessDashboard();
+    
+    /** Whether this role can restore a previously soft-deleted financial record. */
+    boolean canRestoreRecords();
 
     /** Whether this role can manage other user accounts. */
     boolean canManageUsers();
+
+    /** Whether this role can restore a previously soft-deleted user account. */
+    boolean canRestoreUsers();
 }
